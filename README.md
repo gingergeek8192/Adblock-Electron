@@ -16,11 +16,11 @@ Network request blocking without claiming ownership of `onBeforeRequest(()=>{})`
 
 Cosmetic filtering and script injection to `sub_frames` and `main_frame` with no cross-origin restrictions.
 
-
 ## Installation
+[![npm version](https://img.shields.io/npm/v/adblock-electron)](https://www.npmjs.com/package/adblock-electron)
 
 ```bash
-pnpm install adblock-electron
+pnpm add adblock-electron
 ```
 
 ## Demo Application
