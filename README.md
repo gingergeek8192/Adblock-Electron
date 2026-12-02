@@ -1,6 +1,6 @@
 # Adblock-Electron
 
-An Electron adblocking package built on AdGuard's `tsurlfilter` engine, tested on Electron 41, 42 and 45.
+An Electron adblocking package built on AdGuard's [tsurlfilter](https://github.com/AdguardTeam/tsurlfilter) engine, tested on Electron 41, 42 and 45.
 
 - **No IPC.**
 - **No Preload.**
@@ -61,8 +61,21 @@ Additional third-party filter list support is planned.<br> Results shown below u
 
 ---
 
+<h2>Evolution of createAdblock options</h2>
 
-<br> <br>
+Adblock-Electron originated from a practical requirement: removing advertising, trackers, and intrusive pop-ups from streaming websites while retaining the ability to inspect their source code and runtime behaviour.
+
+Existing solutions, including [Ghostery](https://github.com/ghostery/adblocker) and other available Electron [adblocking](https://github.com/ghostery/adblocker) packages, proved insufficient for this particular use case. Rather than compromise on functionality, I decided to develop an independent implementation.
+
+Many streaming websites employ techniques specifically designed to interfere with developer tools, including debugger traps, execution pauses, console manipulation, and scripts intended to detect DevTools activity.
+
+Adblock-Electron incorporates mechanisms to counteract this interference, including automatic debugger resumption, protection against console clearing, and targeted blocking of DevTools-related scripts and requests.
+
+These requirements directly influenced several configuration options, particularly `withBlockIncludesArray`. The related `withAutoAttachFilter` option was also shaped by the need to target the correct frame types.
+
+What began as a solution to a specific problem evolved into an independent adblocking implementation for Electron, incorporating network filtering, cross-origin cosmetic filtering, and script injection.
+
+<br>
 
 ## Adblock Test Logs 📋 🔥
 
@@ -395,6 +408,7 @@ Adblock-Electron `withConsole` Detailed network blocking, pre-frame CSS/JS filte
 
 </details>
 
+
 <br><br>
 
 ## 🔒 Recommended `webPreferences`
@@ -597,15 +611,6 @@ Adblock.setResources({
 | `withAutoAttachFilter` | `Object[]` | `workers` | Attachment types excluded from interception. Defaults to `service_worker`, `shared_worker`, and `worker`. |
 | `withConsole` | `boolean` | `false` | Diagnostic console output. |
 
-<br>
-
-<h2>Evolution of createAdblock options</h2>
-
-Adblock-Electron originated from a practical requirement: removing advertising, trackers, and intrusive pop-ups from streaming sites while providing the ability to inspect their source.<br>
-Many streaming sites employ techniques intended to interfere with developer tools, including debugger traps, execution pauses, console manipulation, and scripts designed to detect DevTools activity.<br>
-Adblock-Electron incorporates mechanisms to counteract this interference, including automatic debugger resumption, protection against console clearing, and targeted blocking of DevTools-related scripts and requests.<br>
-These requirements directly influenced several of the available configuration options, particularly `withBlockIncludesArray`. The related `withAutoAttachFilter` option was also shaped by these requirements to ensure the package targets the correct frame types.<br>
-What began as a solution to a specific problem evolved into an independent adblocking implementation for Electron, with network filtering, cross-origin cosmetic filtering, and script injection.
 
 </details>
 
