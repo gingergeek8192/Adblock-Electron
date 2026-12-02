@@ -61,19 +61,15 @@ Additional third-party filter list support is planned.<br> Results shown below u
 
 ---
 
-<h2>Evolution of createAdblock options</h2>
+<h2>Evolution of Adblock-Electron</h2>
 
-Adblock-Electron originated from a practical requirement: removing advertising, trackers, and intrusive pop-ups from streaming websites while retaining the ability to inspect their source code and runtime behaviour.
+Adblock-Electron originated from a practical requirement: removing advertising, trackers, and intrusive pop-ups from streaming websites while retaining the ability to inspect their source code and runtime behavior.
 
-Existing solutions, including [Ghostery](https://github.com/ghostery/adblocker) and other available Electron [adblocking](https://github.com/ghostery/adblocker) packages, proved insufficient for this particular use case. Rather than compromise on functionality, I decided to develop an independent implementation.
+Existing solutions, including [Ghostery](https://github.com/ghostery/adblocker) and other available Electron [adblocking](https://github.com/Jense5/electron-ad-blocker) packages, proved insufficient. Either they couldn't provide the cross-origin frame access I needed, or their approach to network filtering required taking ownership of Electron's `onBeforeRequest` handler.
 
 Many streaming websites employ techniques specifically designed to interfere with developer tools, including debugger traps, execution pauses, console manipulation, and scripts intended to detect DevTools activity.
 
-Adblock-Electron incorporates mechanisms to counteract this interference, including automatic debugger resumption, protection against console clearing, and targeted blocking of DevTools-related scripts and requests.
-
-These requirements directly influenced several configuration options, particularly `withBlockIncludesArray`. The related `withAutoAttachFilter` option was also shaped by the need to target the correct frame types.
-
-What began as a solution to a specific problem evolved into an independent adblocking implementation for Electron, incorporating network filtering, cross-origin cosmetic filtering, and script injection.
+Adblock-Electron incorporates mechanisms to counteract this interference through targeted blocking of DevTools-related scripts and requests. To focus the scope of this package, automatic debugger resumption and console-clearing inhibitors were removed, leaving a very effective adblocking implementation for Electron, incorporating network filtering, cross-origin cosmetic filtering, and script injection.
 
 <br>
 
