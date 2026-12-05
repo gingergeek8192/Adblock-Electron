@@ -23,7 +23,7 @@ const Adblock = {
     { type: "shared_worker", exclude: true },
     { type: "worker", exclude: true },
     ],
-    get isSetup() { Resources.setupRequired },
+    get isSetup() { return Resources.setupRequired },
     setWindowOpenHandlerSet: false,
     /**
      * Initializes the adblock engine with specified language and filter groups.
